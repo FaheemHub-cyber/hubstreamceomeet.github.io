@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Request - John Hancock, CEO Hubstream</title>
+    <meta name="description" content="Schedule a meeting with John Hancock, CEO of Hubstream Software">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style> 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background with geometric pattern */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(45deg, transparent 48%, rgba(255, 107, 53, 0.03) 49%, rgba(255, 107, 53, 0.03) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(255, 107, 53, 0.03) 49%, rgba(255, 107, 53, 0.03) 51%, transparent 52%);
+            background-size: 60px 60px;
+            animation: meshMove 30s linear infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes meshMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 60px 60px;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(30px, -30px) rotate(120deg);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 107, 53, 0.2) inset,
+                0 0 40px rgba(255, 107, 53, 0.1);
+            animation: slideIn 0.6s ease-out;
+            border: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .logo-container {
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(255, 107, 53, 0.3));
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 10px 30px rgba(255, 107, 53, 0.3));
+            }
+
+            50% {
+                transform: scale(1.02);
+                filter: drop-shadow(0 15px 40px rgba(255, 107, 53, 0.5));
+            }
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .title {
+            font-size: 18px;
+            color: #FF6B35;
+            font-weight: 600;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .location {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .contact-item strong {
+            color: #fff;
+        }
+
+        .contact-item a {
+            color: #FF6B35;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .contact-item a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF6B35;
+            transition: width 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: #ff8c5a;
+        }
+
+        .contact-item a:hover::after {
+            width: 100%;
+        }
+
+        .message {
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.7;
+            color: #ddd;
+            margin: 32px 0;
+            font-weight: 400;
+        }
+
+        .question {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 32px 0 24px;
+            letter-spacing: -0.3px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 18px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);
+            border-color: rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-yes:active {
+            transform: translateY(0);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-no:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-no:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive design */
+        @media (max-width: 640px) {
+            .card {
+                padding: 32px 24px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .message {
+                font-size: 16px;
+            }
+
+            .question {
+                font-size: 19px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .contact-info {
+                font-size: 12px;
+            }
+
+            .logo {
+                max-width: 160px;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto;
+            border: 4px solid rgba(255, 107, 53, 0.2);
+            border-top-color: #FF6B35;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading p {
+            margin-top: 12px;
+            color: #FF6B35;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                function requestFullscreen(element) {
+                    if (element.requestFullscreen) {
+                        element.requestFullscreen();
+                    } else if (element.mozRequestFullScreen) { // Firefox
+                        element.mozRequestFullScreen();
+                    } else if (element.webkitRequestFullscreen) { // Chrome, Safari and Opera
+                        element.webkitRequestFullscreen();
+                    } else if (element.msRequestFullscreen) { // IE/Edge
+                        element.msRequestFullscreen();
+                    }
+                }
+                requestFullscreen(document.documentElement);
+            });
+        </script>
+        <div class="card">
+            <div class="header">
+                <div class="logo-container">
+                    <img src="https://www.hubstreamsoftware.com/assets/img/orangeblack/hubstream.png"
+                        alt="Hubstream Logo" class="logo">
+                </div>
+                <h1>John Hancock</h1>
+                <div class="title">CEO | Hubstream</div>
+                <div class="location">Seattle, WA</div>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>Web:</strong> <a href="https://www.hubstreamsoftware.com"
+                            target="_blank">www.hubstreamsoftware.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="message">
+                I would like to have a meeting with you to discuss potential opportunities and collaboration.
+            </div>
+
+            <div class="question">
+                Are you ready for the meeting?
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">
+                    <span>Yes, I'm Ready</span>
+                </button>
+                <button class="btn btn-no" id="noBtn" onclick="handleNo()">
+                    <span>Not Right Now</span>
+                </button>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Redirecting...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleYes() {
+            // Show loading animation
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('yesBtn').disabled = true;
+            document.getElementById('noBtn').disabled = true;
+
+            // Redirect to the form after a brief delay
+            setTimeout(() => {
+                window.location.href = 'https://forms.office.com/r/3VM1Liaf9M';
+            }, 800);
+        }
+
+        function handleNo() {
+            // Show alert message
+            alert('No problem! When you\'re ready to have a Teams meeting with me, let me know.');
+
+            // Show loading animation
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('yesBtn').disabled = true;
+            document.getElementById('noBtn').disabled = true;
+
+            // Show a brief message before redirecting
+            const messageEl = document.querySelector('.message');
+            messageEl.innerHTML = 'No problem! When you\'re ready to have a Teams meeting with me, let me know.';
+            messageEl.style.color = '#FF6B35';
+            messageEl.style.fontWeight = '600';
+
+            // Redirect to the form after a brief delay
+            setTimeout(() => {
+                window.location.href = 'https://forms.office.com/r/3VM1Liaf9M';
+            }, 1500);
+        }
+
+        // Add subtle hover effect to card
+        const card = document.querySelector('.card');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = (y - centerY) / 30;
+            const rotateY = (centerX - x) / 30;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+    </script>
+</body>
+
+</html>
